@@ -1,5 +1,32 @@
 [
   {
+    "id": "pub-23",
+    "title": "Hysteretically stabilized event-driven flux accumulation for one-dimensional linear advection: conservative transport with conditional boundedness",
+    "authors": [
+      "Anirudh Kulkarni",
+      "Ashlesha Bhise",
+      "Ankush Raje",
+      "Tehmina Ambreen",
+      "T. R. Vijaybabu"
+    ],
+    "venue": "The European Physical Journal Plus 141 (11), 1294",
+    "year": 2026,
+    "type": "journal",
+    "topic": "flow",
+    "label": "Journal article",
+    "doi": "10.1140/epjp/s13360-026-08506-7",
+    "scholar": null,
+    "summary": "Introduces H-EDFAM, an asynchronous event-driven scheme for one-dimensional linear advection in which a cell broadcasts a new value to its neighbours only when its state has drifted a set threshold from the last broadcast. A hysteretic front detector reverts to a piecewise-constant broadcast (QSS1) near discontinuities and keeps the linear predictor (QSS2), which needs fewer events, in smooth regions; discrete mass is conserved exactly, while boundedness is proved only locally.",
+    "image": "assets/publications/pub-23.jpg",
+    "imageAlt": "Schematic of the piecewise-constant QSS1 and piecewise-linear QSS2 broadcasts tracking a cell state between threshold bands.",
+    "imageCredit": "Figure 1, Kulkarni et al., The European Physical Journal Plus (2026), © The Author(s), under exclusive licence to SIF and Springer Nature",
+    "imageSource": "https://doi.org/10.1140/epjp/s13360-026-08506-7",
+    "fullText": {
+      "url": "mailto:anirudh.kulkarni@sot.pdpu.ac.in?subject=PDF%20request%3A%20Hysteretically%20stabilized%20event-driven%20flux%20accumulation%20for%20one-dimensional%20linear%20advection%3A%20conservative%20transport%20with%20conditional%20boundedness",
+      "label": "Request PDF"
+    }
+  },
+  {
     "id": "pub-17",
     "title": "Finite element study of the efficacy of three different loops for bodily protraction of the mandibular molar",
     "authors": [
