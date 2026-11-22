@@ -156,6 +156,22 @@ window.LAB = {
     }
   },
   {
+    "id": "porous-sphere-3d",
+    "category": "3D FLOW · POROUS MEDIA · GPU LBM",
+    "label": "Simulation · 0:14",
+    "title": "Turbulent wake behind a porous sphere",
+    "description": "A GPU lattice-Boltzmann LES of unconfined flow through and around a porous sphere at Re = 5000.",
+    "detail": "Unconfined flow past a porous sphere at a Reynolds number of 5000, computed with a single-file CUDA lattice-Boltzmann large-eddy simulation on a five-level locally refined grid. The sphere is modelled as a homogeneous porous medium (porosity 0.85, Darcy number 4 × 10⁻⁴) with Darcy–Forchheimer drag; the pore pattern visible on the sphere is a rendering texture, not resolved geometry. Vortex structures are shown as Q-criterion isosurfaces with a volumetric vorticity field, ray-marched on the GPU inside the solver while the camera orbits the sphere. This is a solver-development demonstration; no validation or performance claim is made here.",
+    "method": "CUDA · lattice Boltzmann LES · five-level grid refinement · Darcy–Forchheimer porous drag · Re = 5000, Da = 4 × 10⁻⁴, porosity 0.85 · 64D × 32D × 32D domain · in-solver ray-marched rendering",
+    "type": "simulation",
+    "media": {
+      "type": "video",
+      "src": "assets/media/porous-sphere-3d.mp4",
+      "poster": "assets/media/porous-sphere-3d.jpg",
+      "alt": "Turbulent vortex tubes shed from a porous sphere, seen from a camera orbiting the sphere."
+    }
+  },
+  {
     "id": "sphere-wake",
     "category": "3D FLOW · GPU LBM",
     "label": "Simulation · 0:20",
