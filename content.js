@@ -156,6 +156,24 @@ window.LAB = {
     }
   },
   {
+    "id": "ak-lbm-concorde",
+    "category": "3D FLOW · AERODYNAMICS · GPU LBM",
+    "label": "Simulation · 0:50",
+    "title": "AK-LBM: Concorde at 300 km/h",
+    "description": "A first look at AK-LBM, our new lattice-Boltzmann solver, side by side with FluidX3D on the same GPU and memory budget.",
+    "detail": "The stock FluidX3D Concorde case (300 km/h, Re ≈ 1.5 × 10⁸, Smagorinsky LES) run on one NVIDIA RTX PRO 6000 (96 GB) with the same memory budget, about 90 GiB, for each code. FluidX3D v3.9 (D3Q19, FP16S, 55 bytes per cell) fits 1.75 billion cells and runs at 15.7 GLUPS; AK-LBM (D3Q27, 14.6 bytes per cell) fits 6.52 billion cells and runs at 15.4 GLUPS. AK-LBM therefore holds 3.7× the grid in the same memory at about the same speed per cell, and the finer structures in its half of the video (bottom) come from that finer grid. As a quick wall check, a sphere at Re = 100 gives Cd = 1.139 with FluidX3D and 1.148 with AK-LBM. The paper is submitted; details will follow. FluidX3D © Dr. Moritz Lehmann (github.com/ProjectPhysX/FluidX3D), stock Concorde setup with resolution and run time altered. Concorde model by Japim (Thingiverse 1176931), after Asiak (GrabCAD), CC BY-NC.",
+    "method": "CUDA · lattice Boltzmann · D3Q27 · Smagorinsky LES · 6.52 billion cells on one 96 GB GPU · compared with FluidX3D v3.9 (D3Q19, FP16S, 1.75 billion cells) at the same memory budget",
+    "url": "https://github.com/ProjectPhysX/FluidX3D",
+    "linkLabel": "FluidX3D",
+    "type": "simulation",
+    "media": {
+      "type": "video",
+      "src": "assets/media/ak-lbm-concorde.mp4",
+      "poster": "assets/media/ak-lbm-concorde.jpg",
+      "alt": "Turbulent flow around a Concorde airliner, FluidX3D on top and AK-LBM below, with AK-LBM resolving finer vortex structures."
+    }
+  },
+  {
     "id": "porous-sphere-3d",
     "category": "3D FLOW · POROUS MEDIA · GPU LBM",
     "label": "Simulation · 0:14",
