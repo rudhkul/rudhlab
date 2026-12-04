@@ -98,7 +98,7 @@ Use the header’s light/dark toggle on every page. The preference is remembered
 
 ## Academic content
 
-`publications.html` contains 22 unique publications (19 journal articles and three chapters). Citations are server-rendered for accessibility and indexing, with browser-local search and filtering. `publications.json` is a structured bibliography snapshot for reuse; the public page is maintained in HTML. Publication links lead to verified DOIs where available, otherwise the exact Scholar record.
+`publications.html` contains 23 unique publications (19 journal articles, three chapters and one arXiv preprint). Citations are server-rendered for accessibility and indexing, with browser-local search and filtering. `publications.json` is a structured bibliography snapshot for reuse; the public page is maintained in HTML. Publication links lead to verified DOIs where available, otherwise the exact Scholar record.
 
 The list omits the thesis, the truncated duplicate OpenFOAM entry, and the unrelated Cureus tendon-transfer case report. The OpenFOAM chapter is listed once with its 2025 publisher publication year (the underlying FMFP conference was in 2023). Full author lists were reconciled with the supplied CV and available publisher/Crossref metadata. No live citation metrics are claimed.
 

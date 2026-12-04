@@ -1,5 +1,29 @@
 [
   {
+    "id": "pub-24",
+    "title": "Onset of vortex shedding behind porous triangular cylinders: the role of orientation and bleed flow",
+    "authors": [
+      "Anirudh Kulkarni"
+    ],
+    "venue": "arXiv:2612.05499 [physics.flu-dyn], submitted to European Journal of Mechanics – B/Fluids",
+    "year": 2026,
+    "type": "preprint",
+    "topic": "flow",
+    "label": "Preprint",
+    "doi": null,
+    "arxiv": "2612.05499",
+    "scholar": null,
+    "summary": "Two-dimensional Darcy–Brinkman–Forchheimer simulations locate the onset of vortex shedding behind porous isosceles triangles with apex angles of 30° to 120°, apex upstream or downstream, and Da = 10⁻⁶–10⁻². With the apex downstream, 1.8 to 5.4 times more fluid passes through the body, yet the delay is comparable or smaller because most of the bleed leaves near the front corners and is carried along the shear layers; where the bleed leaves the body matters as much as its flow rate.",
+    "image": "assets/publications/pub-24.jpg",
+    "imageAlt": "Streamwise velocity and streamlines of the base flow at onset behind 30° and 90° triangles, apex upstream and downstream, at Da = 10⁻⁶ and 10⁻³.",
+    "imageCredit": "Figure 4, Kulkarni, arXiv:2612.05499 (2026)",
+    "imageSource": "https://arxiv.org/abs/2612.05499",
+    "fullText": {
+      "url": "https://arxiv.org/pdf/2612.05499",
+      "label": "PDF"
+    }
+  },
+  {
     "id": "pub-23",
     "title": "Hysteretically stabilized event-driven flux accumulation for one-dimensional linear advection: conservative transport with conditional boundedness",
     "authors": [
