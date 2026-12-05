@@ -380,7 +380,7 @@ dialog video{width:100%;max-height:62vh;background:#000}
 .hero-bg{position:absolute;top:0;bottom:0;left:36%;z-index:-2;width:64%;height:100%;object-fit:cover;object-position:center}
 .hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 40%,rgba(10,20,36,.6) 54%,rgba(10,20,36,0) 70%),linear-gradient(0deg,var(--ink) 0%,rgba(10,20,36,0) 30%),linear-gradient(180deg,rgba(10,20,36,.6) 0%,rgba(10,20,36,0) 18%)}
 .hero-inner{flex:1;display:flex;align-items:center;width:100%;padding-block:clamp(32px,5vw,64px) 28px}
-.hero-text{max-width:680px}
+.hero-text{flex:0 1 680px;min-width:0;max-width:680px}
 .hero-band .eyebrow{color:var(--ice)}
 .hero-band h1{margin-top:16px;font-size:clamp(38px,4.4vw,62px);line-height:1.02;font-weight:600;letter-spacing:-.042em;text-wrap:balance}
 .hero-band h1 .accent{background:linear-gradient(90deg,var(--ice),#eaf6ff 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -391,7 +391,7 @@ dialog video{width:100%;max-height:62vh;background:#000}
 .cta.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
 .cta.ghost:hover{background:rgba(255,255,255,.1);opacity:1}
 .hero-band .notices{margin-top:20px}
-.hero-band .notice{color:#fff;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.hero-band .notice{max-width:100%;color:#fff;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
 .hero-band .notice:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.13)}
 .hero-band .notice .arrow{opacity:.7}
 .notice .dot.quiet{background:var(--ice);animation:none}
