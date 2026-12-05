@@ -66,10 +66,29 @@ function activate(player) {
 }
 $$('[data-player] .play').forEach(b => b.addEventListener('click', () => activate(b.closest('[data-player]'))));
 
-// Only one clip plays at a time.
+// Only one clip plays at a time; the muted hero background loop is exempt.
+const isAmbient = v => 'ambient' in v.dataset;
 document.addEventListener('play', e => {
-  if (e.target instanceof HTMLVideoElement) $$('video').forEach(v => { if (v !== e.target) v.pause(); });
+  const v = e.target;
+  if (v instanceof HTMLVideoElement && !isAmbient(v)) $$('video').forEach(o => { if (o !== v && !isAmbient(o)) o.pause(); });
 }, true);
+
+// Hero background loop: muted, plays only without a reduced-motion or data-saver preference,
+// pauses when scrolled out of view, and has a visible pause button.
+const ambient = $('video[data-ambient]');
+if (ambient) {
+  const button = $('.hero-pause');
+  let wanted = !(matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData);
+  let visible = true;
+  const run = () => { if (wanted && visible) ambient.play().catch(() => {}); else ambient.pause(); };
+  const sync = () => {
+    button?.setAttribute('aria-pressed', String(!wanted));
+    button?.setAttribute('aria-label', wanted ? 'Pause background video' : 'Play background video');
+  };
+  button?.addEventListener('click', () => { wanted = !wanted; sync(); run(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(ambient);
+  sync(); run();
+}
 
 const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const featured = $('.featured video source')?.getAttribute('src');
@@ -170,7 +189,7 @@ document.addEventListener('click', e => {
   if (!b || !dialog) return;
   const s = LAB.studies.find(x => x.id === b.dataset.study);
   if (!s) return;
-  $$('video').forEach(v => v.pause());
+  $$('video:not([data-ambient])').forEach(v => v.pause());
   opener = b;
   $('#dialog-title').textContent = s.title;
   $('#dialog-description').textContent = s.detail;
