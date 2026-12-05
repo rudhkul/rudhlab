@@ -185,7 +185,7 @@ fill($('#news-latest'), [...upcoming, ...past].slice(0, 3), 'Nothing listed yet.
 
 // One-line "Next / Latest" pointer in the homepage hero; prefers talks, since calls have their own notice.
 const isTalk = n => !n.kind || n.kind === 'Talk';
-const latest = $('#latest'), lead = upcoming.find(isTalk) || upcoming[0] || past[0];
+const latest = $('#latest'), lead = upcoming.find(isTalk) || upcoming[0] || past.find(n => n.kind !== 'Opportunity') || past[0];
 if (latest && lead) {
   const a = document.createElement('a');
   a.className = 'link'; a.href = 'news.html'; a.textContent = lead.title;

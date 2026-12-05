@@ -11,6 +11,13 @@ window.LAB = {
   // Optional fields: host, location, url, linkLabel, kind (defaults to 'Talk').
   news: [
     {
+      start: '2026-12-05',
+      title: 'PhD positions: enquiries open for the June 2027 call',
+      event: 'PDEU PhD programme · B.Tech/B.E. graduates eligible directly with CGPA ≥ 7.5 (≥ 7.0 for reserved categories) under UGC norms',
+      url: 'careers.html#phd', linkLabel: 'Eligibility and how to enquire',
+      kind: 'Opportunity'
+    },
+    {
       start: '2026-12-04',
       title: 'Preprint: onset of vortex shedding behind porous triangular cylinders, and the role of orientation and bleed flow',
       event: 'arXiv:2612.05499 [physics.flu-dyn]',
