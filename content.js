@@ -11,6 +11,20 @@ window.LAB = {
   // Optional fields: host, location, url, linkLabel, kind (defaults to 'Talk').
   news: [
     {
+      start: '2026-12-04',
+      title: 'Preprint: onset of vortex shedding behind porous triangular cylinders, and the role of orientation and bleed flow',
+      event: 'arXiv:2612.05499 [physics.flu-dyn]',
+      url: 'https://arxiv.org/abs/2612.05499', linkLabel: 'arXiv',
+      kind: 'Preprint'
+    },
+    {
+      start: '2026-11-25',
+      title: 'A first look at AK-LBM: Concorde at 300 km/h on one GPU, with 3.7× the grid of FluidX3D in the same memory',
+      event: 'New lattice-Boltzmann solver · paper submitted',
+      url: 'index.html#feature-title', linkLabel: 'Video and notes',
+      kind: 'Result'
+    },
+    {
       start: '2026-10-29',
       title: 'Three-year project awarded: GPU-accelerated design optimisation of vertical-axis wind turbines for Gujarat’s renewable-energy transition',
       event: 'Climate Change Fund of Gujarat (CCFG), Gujarat Energy Development Agency (GEDA) · PI Dr. Anirudh Kulkarni, Co-PI Dr. Kishan Fuse',
@@ -67,6 +81,7 @@ window.LAB = {
   studies: [
   {
     "id": "cuda-two-phase",
+    "educational": true,
     "category": "GPU · MULTIPHASE FLOW",
     "label": "Simulation · 0:21",
     "title": "3D two-phase flow on the GPU",
@@ -85,6 +100,7 @@ window.LAB = {
   },
   {
     "id": "falling-droplet",
+    "home": false,
     "category": "INTERFACE CAPTURING",
     "label": "Simulation · 0:08",
     "title": "Following a falling droplet",
@@ -103,6 +119,7 @@ window.LAB = {
   },
   {
     "id": "square-cylinder-gpu",
+    "educational": true,
     "category": "JULIA · CUDA · CFD",
     "label": "Simulation · 2:05",
     "title": "Vortex shedding past a square cylinder",

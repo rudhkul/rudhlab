@@ -96,7 +96,12 @@ const featured = $('.featured video source')?.getAttribute('src');
 // Simulation grid and code list, from content.js.
 const sims = $('#sims');
 if (sims) {
-  LAB.studies.filter(s => s.type === 'simulation' && s.media && s.media.src !== featured).forEach(s => {
+  // The homepage shows only clips not already on the page and leaves out educational demos;
+  // simulations.html shows every recording.
+  const home = document.body.classList.contains('home');
+  const onPage = new Set($$('[data-study]').map(b => b.dataset.study));
+  const all = LAB.studies.filter(s => s.type === 'simulation' && s.media);
+  all.filter(s => !home || (!onPage.has(s.id) && !s.educational && s.home !== false && s.media.src !== featured)).forEach(s => {
     const card = document.createElement('article');
     card.className = 'sim';
     card.innerHTML = `<button type="button" data-study="${s.id}"><div class="player"><img alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><span>${PLAY}</span></span></div><h3></h3><p></p><span class="visually-hidden">Open video and notes</span></button>`;
@@ -108,9 +113,16 @@ if (sims) {
     }
     img.src = poster;
     card.querySelector('h3').textContent = s.title;
+    if (s.educational) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = 'Educational'; card.querySelector('h3').append(' ', b); }
     card.querySelector('p').textContent = s.description;
     sims.append(card);
   });
+  if (home) {
+    const more = document.createElement('a');
+    more.className = 'sim sim-more'; more.href = 'simulations.html';
+    more.innerHTML = `<span class="sim-more-count">${all.length}</span><strong>All simulations and code <span class="arrow">→</span></strong><span>Every recording with method notes, including teaching demos, and our open-source solvers.</span>`;
+    sims.append(more);
+  }
 }
 const codeList = $('#code-list');
 if (codeList) {

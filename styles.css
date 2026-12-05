@@ -375,7 +375,7 @@ dialog video{width:100%;max-height:62vh;background:#000}
 
 .hero-band{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:min(100vh,860px);padding-top:64px;background:var(--ink);color:#fff}
 .hero-bg{position:absolute;top:0;bottom:0;left:36%;z-index:-2;width:64%;height:100%;object-fit:cover;object-position:center}
-.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 36%,rgba(10,20,36,.55) 50%,rgba(10,20,36,0) 66%),linear-gradient(0deg,var(--ink) 0%,rgba(10,20,36,0) 30%),linear-gradient(180deg,rgba(10,20,36,.6) 0%,rgba(10,20,36,0) 18%)}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 40%,rgba(10,20,36,.6) 54%,rgba(10,20,36,0) 70%),linear-gradient(0deg,var(--ink) 0%,rgba(10,20,36,0) 30%),linear-gradient(180deg,rgba(10,20,36,.6) 0%,rgba(10,20,36,0) 18%)}
 .hero-inner{flex:1;display:flex;align-items:center;width:100%;padding-block:clamp(32px,5vw,64px) 28px}
 .hero-text{max-width:680px}
 .hero-band .eyebrow{color:var(--ice)}
@@ -449,6 +449,51 @@ dialog video{width:100%;max-height:62vh;background:#000}
 .home .person .avatar{max-width:300px;border-radius:16px;background:color-mix(in srgb,var(--accent) 10%,var(--bg));color:color-mix(in srgb,var(--accent) 70%,var(--fg));font-size:40px;font-weight:600}
 .home #contact{background:linear-gradient(180deg,var(--bg),var(--soft))}
 .home .contact h2{font-weight:600;letter-spacing:-.04em}
+
+/* Recent results under the featured block */
+.highlights{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(40px,6vw,72px)}
+.highlights-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-top:28px;border-top:1px solid var(--line)}
+.highlights-head h3{font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.highlights-head .link{font-size:15px;color:var(--muted)}
+.hl a{display:flex;flex-direction:column;height:100%}
+.hl-fig{aspect-ratio:16/10;display:grid;place-items:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hl-fig img{width:100%;height:100%;object-fit:contain;transition:transform .4s ease}
+.hl-fig.photo{padding:0;border:0}
+.hl-fig.photo img{object-fit:cover}
+.hl a:hover .hl-fig img{transform:scale(1.03)}
+.hl-meta{margin-top:16px;font-size:13.5px;color:var(--faint)}
+.hl h4{margin:6px 0 0;font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.015em;text-wrap:balance}
+.hl a:hover h4{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.hl p:not(.hl-meta){margin-top:8px;font-size:15px;line-height:1.55;color:var(--muted)}
+
+/* Funded projects as a compact two-column grid on the homepage */
+.home #projects + .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:0}
+.home .project{grid-template-columns:150px minmax(0,1fr);gap:0 22px;border-top:1px solid var(--line);border-bottom:0}
+.home .project .row{grid-template-columns:1fr}
+.home .project .row .meta{text-align:left;grid-row:2}
+.home .project figcaption{font-size:12px}
+
+/* "All simulations" tile in the homepage band */
+.sim-more{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:100%;aspect-ratio:auto;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--soft);transition:border-color .15s,background .15s}
+.sim-more:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.sim-more-count{font-size:clamp(44px,5vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.sim-more strong{font-size:18px;font-weight:600}
+.sim-more span:last-child{font-size:15px;color:var(--muted)}
+.badge{display:inline-block;vertical-align:2px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.01em}
+
+/* Publications without an openly reusable figure: a type tile instead of a stock photo */
+.pub-thumb.kind{display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;background:var(--soft);border-color:var(--line)}
+.pub-thumb.kind span:first-child{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.pub-thumb.kind span:last-child{font-size:28px;font-weight:600;letter-spacing:-.03em;color:var(--faint)}
+
+@media (max-width:960px){
+  .highlights{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home #projects + .rows{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .highlights{grid-template-columns:1fr}
+  .home .project{grid-template-columns:1fr;gap:14px}
+}
 
 @media (max-width:960px){
   .feature{grid-template-columns:1fr}
